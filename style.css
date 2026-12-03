@@ -1,0 +1,594 @@
+/*
+ * Bonnie House Christmas EDM｜正式版樣式
+ * 區塊索引：
+ * 01. 全站變數與基礎設定
+ * 02. 頁首與分類導覽
+ * 03. 主視覺 BN 與區塊間距
+ * 04. 新品／預購商品區
+ * 05. 交換禮物禮盒區
+ * 06. 結尾活動圖與品牌頁尾
+ * 07. 平板版 RWD（641px–900px）
+ * 08. 手機版 RWD（640px 以下）
+ * 09. 動態效果與無障礙設定
+ */
+
+/* =========================================================
+   01｜全站變數與基礎設定
+   ========================================================= */
+:root {
+  --cream: #f8f3e9;
+  --forest: #304c3a;
+  --gold: #bd9a61;
+  --ink: #3e463b;
+
+  /* 桌機主要內容最大寬度，以及版面左右安全留白 */
+  --content-width: 1220px;
+  --side-space: clamp(18px, 4vw, 56px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--ink);
+  background: var(--cream) url("image/BK.jpg") center top / cover fixed no-repeat;
+  font-family: "Noto Sans TC", "PMingLiU", serif;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* =========================================================
+   02｜頁首與分類導覽
+   ========================================================= */
+.site-header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(18px, 3vw, 44px);
+  min-height: 82px;
+  padding: 10px var(--side-space);
+  background: rgba(255, 251, 243, 0.97);
+  border-bottom: 1px solid rgba(189, 154, 97, 0.55);
+}
+
+.brand {
+  flex: 0 0 clamp(170px, 19vw, 240px);
+}
+
+.brand img {
+  width: 100%;
+  max-height: 62px;
+  object-fit: contain;
+}
+
+.category-nav {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(14px, 2vw, 30px);
+}
+
+.category-nav a {
+  position: relative;
+  padding: 10px 0;
+  color: var(--forest);
+  font-size: clamp(14px, 1.1vw, 15px);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.category-nav a::after {
+  position: absolute;
+  right: 100%;
+  bottom: 3px;
+  left: 0;
+  height: 1px;
+  background: var(--gold);
+  content: "";
+  transition: right 0.25s ease;
+}
+
+.category-nav a:hover {
+  color: #9a7140;
+}
+
+.category-nav a:hover::after {
+  right: 0;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+
+/* =========================================================
+   03｜主視覺 BN 與區塊間距
+   picture 依 1024px 斷點切換桌機／平板手機 BN；
+   圖片維持原始比例自適應寬度，不裁切。
+   BN 下方增加彈性留白，避免緊貼第一個活動區塊。
+   clamp() 會依視窗寬度平順調整間距。
+   ========================================================= */
+.hero-banner {
+  display: block;
+  width: 100%;
+  margin-bottom: clamp(28px, 4vw, 54px);
+  overflow: hidden;
+}
+
+.hero-banner picture {
+  display: block;
+  width: 100%;
+}
+
+.hero-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* 新品、預購、禮盒與結尾圖片共用的置中內容寬度 */
+.content-section,
+.closing-section {
+  width: min(calc(100% - 2 * var(--side-space)), var(--content-width));
+  margin-right: auto;
+  margin-left: auto;
+}
+
+
+/* =========================================================
+   04｜新品與預購商品區
+   ========================================================= */
+.content-section {
+  padding: 0 0 24px;
+}
+
+.section-heading {
+  width: min(100%, 900px);
+  margin: 0 auto 18px;
+}
+
+.section-heading img {
+  width: 100%;
+  object-fit: contain;
+}
+
+.product-grid {
+  display: grid;
+  gap: clamp(16px, 2vw, 26px);
+}
+
+.two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.product-link {
+  display: block;
+  min-width: 0;
+  border-radius: 20px;
+  filter: drop-shadow(0 9px 15px rgba(63, 52, 32, 0.14));
+  transform: translateY(0) scale(1);
+  transition:
+    transform 0.34s ease,
+    filter 0.34s ease;
+  will-change: transform;
+}
+
+.product-link img {
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.preorder-link {
+  width: 100%;
+}
+
+/* 只在滑鼠／精準指標裝置啟用商品卡懸浮效果 */
+@media (hover: hover) and (pointer: fine) {
+  .product-link:hover {
+    filter: drop-shadow(0 19px 24px rgba(63, 52, 32, 0.23));
+    transform: translateY(-8px) scale(1.012);
+  }
+}
+
+
+/* =========================================================
+   05｜交換禮物禮盒區
+   禮盒由上蓋、盒身組成；盒內商品排列為 2＋2＋1。
+   ========================================================= */
+.gift-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* 禮盒上蓋：依圖片原始比例呈現，不使用絕對定位 */
+.giftbox-lid {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 -1px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* 盒身略窄於上蓋，置中呈現 */
+.giftbox-body {
+  position: relative;
+  width: 94%;
+  margin: 0 auto;
+  padding: clamp(24px, 3.4vw, 44px) clamp(18px, 3vw, 38px) clamp(22px, 3vw, 36px);
+  border: 4px solid #b58a50;
+  border-top: 0;
+  border-radius: 0 0 22px 22px;
+  background: linear-gradient(145deg, #842b34 0%, #6f2029 52%, #7b252e 100%);
+  box-shadow:
+    0 18px 36px rgba(75, 24, 27, 0.22),
+    inset 0 0 0 4px rgba(245, 210, 149, 0.24);
+}
+
+/* 盒身內側細金線 */
+.giftbox-body::before {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(245, 210, 149, 0.35);
+  border-radius: 0 0 14px 14px;
+  content: "";
+  pointer-events: none;
+}
+
+/* 商品 2＋2＋1 排列 */
+.gift-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.7vw, 20px);
+}
+
+.product-link-wide {
+  grid-column: 1 / -1;
+}
+
+/* 禮盒底部活動注意事項 */
+.gift-notes {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  margin: clamp(18px, 2.4vw, 28px) auto 0;
+  padding: 14px clamp(12px, 2vw, 22px);
+  color: #fff4df;
+  border-top: 1px solid rgba(235, 201, 143, 0.55);
+  font-size: clamp(12px, 1.15vw, 15px);
+  line-height: 1.8;
+  text-align: center;
+}
+
+.gift-notes p {
+  margin: 3px 0;
+}
+
+.gift-notes-title {
+  margin-bottom: 6px !important;
+  color: #f2d39b;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+
+/* =========================================================
+   06｜結尾活動圖與品牌頁尾
+   ========================================================= */
+.closing-section {
+  margin-top: 22px;
+  margin-bottom: 30px;
+}
+
+.closing-section img {
+  width: 100%;
+  object-fit: contain;
+}
+
+.site-footer {
+  padding: clamp(34px, 5vw, 64px) var(--side-space);
+  background: var(--forest) url("image/footer-background.jpg") center / cover no-repeat;
+  border-top: 3px solid rgba(189, 154, 97, 0.75);
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.8fr);
+  align-items: center;
+  gap: clamp(26px, 4vw, 56px);
+  width: min(100%, var(--content-width));
+  margin: 0 auto;
+  padding: clamp(22px, 3vw, 38px);
+  border: 0;
+  border-radius: 22px;
+}
+
+.footer-brand-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.footer-brand-column > img {
+  width: min(100%, 270px);
+  max-height: 76px;
+  object-fit: contain;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.social-links a {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(232, 216, 181, 0.65);
+  border-radius: 50%;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.social-links a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-4px);
+}
+
+.social-links img {
+  width: 20px;
+  height: 20px;
+}
+
+.footer-story-column {
+  min-width: 0;
+  color: #fff;
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   07｜平板版 RWD（641px–900px）
+   內容區左右保留 16px，並縮小 BN 與首區塊的間距。
+   ========================================================= */
+@media (max-width: 900px) {
+  .site-header {
+    min-height: 74px;
+    gap: 18px;
+  }
+
+  .brand {
+    flex-basis: 170px;
+  }
+
+  .category-nav {
+    gap: 13px;
+  }
+
+  .category-nav a {
+    font-size: 14px;
+  }
+
+  .content-section,
+  .closing-section {
+    width: min(calc(100% - 32px), var(--content-width));
+  }
+
+  .hero-banner {
+    margin-bottom: clamp(24px, 3.5vw, 34px);
+  }
+
+  .footer-inner {
+    grid-template-columns: minmax(170px, 0.7fr) minmax(0, 1.8fr);
+  }
+}
+
+
+/* =========================================================
+   08｜手機版 RWD（640px 以下）
+   商品區維持雙欄；禮盒商品維持 2＋2＋1 排列。
+   BN 與第一區塊間距進一步縮小，避免手機留白過多。
+   ========================================================= */
+@media (max-width: 640px) {
+  :root {
+    --side-space: 10px;
+  }
+
+  body {
+    background-attachment: scroll;
+  }
+
+  .site-header {
+    min-height: 66px;
+    padding: 8px 16px;
+  }
+
+  .brand {
+    flex-basis: 158px;
+  }
+
+  .brand img {
+    max-height: 48px;
+  }
+
+  /* 手機漢堡選單按鈕 */
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+    border: 1px solid rgba(173, 145, 96, 0.65);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.72);
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--forest);
+  }
+
+  /* 手機導覽預設收合，按下漢堡按鈕後展開 */
+  .category-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 18px 16px;
+    background: rgba(255, 251, 243, 0.99);
+    border-bottom: 1px solid var(--gold);
+    box-shadow: 0 12px 22px rgba(55, 48, 32, 0.12);
+  }
+
+  .category-nav.is-open {
+    display: flex;
+  }
+
+  .category-nav a {
+    padding: 12px 4px;
+    border-bottom: 1px solid rgba(189, 154, 97, 0.2);
+    font-size: 16px;
+  }
+
+  .category-nav a::after {
+    display: none;
+  }
+
+  .hero-banner {
+    margin-bottom: 20px;
+  }
+
+  .content-section {
+    padding: 12px 0 18px;
+  }
+
+  .section-heading {
+    margin-bottom: 12px;
+  }
+
+  .two-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .product-link {
+    border-radius: 14px;
+  }
+
+  /* 手機版禮盒盒身與商品間距 */
+  .giftbox-body {
+    width: 94%;
+    padding: 18px 8px 16px;
+    border-width: 3px;
+  }
+
+  .giftbox-body::before {
+    inset: 6px;
+  }
+
+  .gift-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .product-link-wide {
+    grid-column: 1 / -1;
+  }
+
+  .gift-notes {
+    margin-top: 12px;
+    padding: 10px 6px;
+    font-size: 11px;
+  }
+
+  .closing-section {
+    margin-top: 14px;
+    margin-bottom: 20px;
+  }
+
+  /* 手機頁尾改為上下排列 */
+  .site-footer {
+    padding: 26px 14px;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+
+  .footer-brand-column {
+    align-items: center;
+    gap: 14px;
+  }
+
+  .footer-brand-column > img {
+    width: min(70%, 250px);
+  }
+
+  .social-links {
+    justify-content: center;
+  }
+}
+
+
+/* =========================================================
+   09｜動態效果與無障礙設定
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
